@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.whl
+.venv/
+.venv*/
+pip-tmp/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Editors / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/
