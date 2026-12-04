@@ -1,18 +1,18 @@
 """Maze solving: breadth-first and depth-first search.
 
 The original notebook had a working ``Maze`` parser (``A`` start, ``B``
-goal, ``#`` walls) and a renderer, but no solver at all — ``solution``
+goal, ``#`` walls) and a renderer, but no solver at all - ``solution``
 stayed ``None``. This module keeps the parser and adds two solvers:
 
-- :func:`solve_bfs` — breadth-first search. Explores layer by layer, so
+- :func:`solve_bfs` - breadth-first search. Explores layer by layer, so
   the first path it finds to the goal is the **shortest** one.
-- :func:`solve_dfs` — depth-first search. Dives down one corridor as far
+- :func:`solve_dfs` - depth-first search. Dives down one corridor as far
   as it goes before backtracking; it finds *a* path, usually not the
   shortest, and on a maze with many dead ends it explores far more cells.
 
 Both return a ``Solution`` with the list of actions (``"up"``/``"down``/
 ``"left"``/``"right"``), the cells on the path, and how many cells were
-explored — so the two strategies can be compared head-to-head on the
+explored - so the two strategies can be compared head-to-head on the
 same maze.
 """
 
