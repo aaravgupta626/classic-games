@@ -59,7 +59,7 @@ class TestBoard:
 
 class TestPlayMoves:
     def test_x_wins_diagonal(self):
-        # The saved session's ending: X on 1, 5, 9 — but the original
+        # The saved session's ending: X on 1, 5, 9 - but the original
         # never announced it. Here the win is detected.
         board, result = play_moves(
             [(0, "X"), (1, "O"), (4, "X"), (2, "O"), (8, "X")])
