@@ -13,8 +13,8 @@ exactly as in the original notebook. What was fixed:
   the spec called for an infinite loop; the menu now loops until the
   user chooses to exit.
 - The original only ever exercised the "create account" path. The demo
-  mode (``bank --mode demo``) runs all three paths — create, deposit,
-  withdraw/balance — plus the insufficient-funds case, on fictional
+  mode (``bank --mode demo``) runs all three paths - create, deposit,
+  withdraw/balance - plus the insufficient-funds case, on fictional
   demo data.
 """
 
@@ -91,7 +91,7 @@ class Bank:
         account = self.get_account(number)
         if amount > account["amount"]:
             raise InsufficientFundsError(
-                f"insufficient balance — available: "
+                f"insufficient balance - available: "
                 f"{account['amount']}")
         account["amount"] -= amount
         return account["amount"]
@@ -100,7 +100,7 @@ class Bank:
 def demo():
     """Scripted demo through all three menu paths, on fictional data."""
     bank = Bank(rng=random.Random(7))
-    print("Demo — Horizon Bank, all three paths:\n")
+    print("Demo - Horizon Bank, all three paths:\n")
 
     print("1. New customer creates an account")
     number = bank.create_account(
