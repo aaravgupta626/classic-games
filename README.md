@@ -7,7 +7,7 @@ a BFS/DFS maze solver, and a small banking CLI. Every game is playable
 interactively and has a non-interactive demo mode, and the core logic is
 covered by tests.
 
-No third-party dependencies — everything runs on the Python standard
+No third-party dependencies - everything runs on the Python standard
 library. Python 3.10+.
 
 ## Quick start
@@ -45,7 +45,7 @@ python -m pytest tests/ -q
 | Maze solver | `src/maze/` | BFS vs DFS on the same maze |
 | Horizon Bank | `src/bank/` | Dict-backed accounts, validated transactions |
 
-## Blackjack — Hi-Lo counting advisor and simulator
+## Blackjack - Hi-Lo counting advisor and simulator
 
 Type in the cards you see at a table and get the basic-strategy move,
 plus the running and true counts. Cards are single letters:
@@ -67,9 +67,9 @@ Every rank gets a point value:
 
 | Cards | Value | Why |
 |---|---|---|
-| 2, 3, 4, 5, 6 | **+1** | Low cards are gone — good for the player |
+| 2, 3, 4, 5, 6 | **+1** | Low cards are gone - good for the player |
 | 7, 8, 9 | **0** | Neutral |
-| 10, J, Q, K, A | **−1** | High cards are gone — bad for the player |
+| 10, J, Q, K, A | **−1** | High cards are gone - bad for the player |
 
 The **running count** is the sum of the values of all cards seen since
 the shuffle. The **true count** divides it by the decks remaining, so a
@@ -88,7 +88,7 @@ above.
 
 ### Simulation results
 
-`python run.py blackjack simulate --hands 10000 --seed 42` — 10,000
+`python run.py blackjack simulate --hands 10000 --seed 42` - 10,000
 hands of basic strategy from a 6-deck shoe, dealer stands on soft 17,
 blackjack pays 3:2:
 
@@ -101,21 +101,21 @@ blackjack pays 3:2:
 | Dealer blackjacks | 483 | 4.83% |
 | Player busts | 1,621 | 16.21% |
 | Dealer busts | 2,300 | 23.00% |
-| Doubles | 1,093 | — |
+| Doubles | 1,093 | - |
 
 - Flat 1-unit bets: **−91.50 units on 11,093 wagered (−0.82% return)**
 - Hi-Lo bet spread: **−89.00 units on 13,503 wagered (−0.66% return)**
 
 Read honestly: basic strategy alone still loses slowly (the house edge
 is about 0.5%), and in this 10,000-hand sample the count spread
-narrowed the loss but did not turn it into a win — 10,000 hands is
+narrowed the loss but did not turn it into a win - 10,000 hands is
 still a small sample for a game with this much variance, and counting
 only flips the edge on average, over the long run. The simulator is a
 demonstration of the mechanics, not a way to beat a casino.
 
 Simplification to know about: the advisor advises splits for pairs
 (always split aces and 8s), but the simulator plays a pair as its
-hard/soft total instead of splitting — splitting would need a second
+hard/soft total instead of splitting - splitting would need a second
 hand and a second bet, and the added complexity wasn't worth it for a
 demo. The simulated edge is therefore very slightly worse than true
 basic strategy.
@@ -128,8 +128,8 @@ python run.py tictactoe --mode two-player  # two humans
 python run.py tictactoe --mode demo        # scripted win + scripted draw
 ```
 
-The demo plays the exact endgame from the original notebook — X
-holding the 1–5–9 diagonal — and this time the win is actually
+The demo plays the exact endgame from the original notebook - X
+holding the 1–5–9 diagonal - and this time the win is actually
 announced (see "What was fixed" below).
 
 ## Hangman
@@ -154,10 +154,10 @@ python run.py guess-a-word
 python run.py guess-a-word --mode demo   # a perfect 10/10 game
 ```
 
-The demo plays all ten words correctly — the winning run the original
+The demo plays all ten words correctly - the winning run the original
 notebook never had on record.
 
-## Maze solver — BFS vs DFS
+## Maze solver - BFS vs DFS
 
 ```bash
 python run.py maze                        # bundled sample maze
@@ -174,7 +174,7 @@ Both solvers run on the same maze:
 
 BFS explores layer by layer, so the first path it finds is the
 shortest. DFS dives down the first corridor it sees, so on a maze with
-loops it wanders — here it explores 45% more cells and returns a path
+loops it wanders - here it explores 45% more cells and returns a path
 8 steps longer. The solved maze is rendered with the path marked `*`.
 
 The bundled maze (`src/maze/data/sample_maze.txt`) is a **sample maze
@@ -208,12 +208,12 @@ tries to withdraw 10,000 and is refused for insufficient funds.
   tables; the original's saved session (A2 vs 2 → Hit → 5 → Stand,
   running count −1, true count −0.17) reproduces exactly. Added the
   simulator and 26 tests.
-- **Tic-Tac-Toe (215):** `win_check()` lived in a *markdown* cell —
+- **Tic-Tac-Toe (215):** `win_check()` lived in a *markdown* cell -
   never code, never called. It is now real code, checked after every
-  move. `comp()` picked `randint(0, 9)` (9 is not a square — it could
+  move. `comp()` picked `randint(0, 9)` (9 is not a square - it could
   spin forever) and recorded the square it took off by one. The game
   loop also shadowed the board with locals, so its win checks read an
-  always-empty board — the saved session ends with X holding the
+  always-empty board - the saved session ends with X holding the
   diagonal and no winner announced. All fixed; draw detection added.
 - **Hangman (137):** the original tested each guessed letter against a
   *list of words*, so a correct letter could never fill a blank. Guesses
@@ -224,7 +224,7 @@ tries to withdraw 10,000 and is refused for insufficient funds.
   minutes/seconds arithmetic was wrong (it rounded, multiplied back
   and subtracted); time is now split with `divmod`. Added a demo mode
   that plays a perfect 10/10 game.
-- **Maze (042):** the parser existed but there was no solver — the
+- **Maze (042):** the parser existed but there was no solver - the
   solution stayed `None`. Added BFS and DFS solvers with explored-cell
   counts, a renderer, and a bundled sample maze (see above).
 - **Horizon Bank (219):** only the account-creation path was ever
@@ -272,4 +272,4 @@ demos end to end with exit code 0.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
