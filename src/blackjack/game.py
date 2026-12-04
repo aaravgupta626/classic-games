@@ -8,7 +8,7 @@ One hand, played with basic strategy:
 - The player follows basic strategy: Hit / Stand / Double (one card, bet
   doubled). Splitting is advised by :func:`strategy.basic_strategy` in the
   interactive advisor, but the simulator plays a pair as its hard/soft
-  total instead of splitting — a documented simplification (see README).
+  total instead of splitting - a documented simplification (see README).
 - The dealer hits on 16 and stands on all 17s (including soft 17).
 
 The simulator runs many hands from a shuffled shoe and reports the outcome

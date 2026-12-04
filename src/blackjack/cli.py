@@ -2,10 +2,10 @@
 
 Two modes:
 
-- ``advisor`` — the original notebook's use case, rebuilt: type in the
+- ``advisor`` - the original notebook's use case, rebuilt: type in the
   cards you see at a real table and get the basic-strategy move plus the
   Hi-Lo running and true counts after every hand.
-- ``simulate`` — non-interactive: play N hands of basic strategy against
+- ``simulate`` - non-interactive: play N hands of basic strategy against
   a shuffled shoe and report the outcome distribution.
 """
 
@@ -28,7 +28,7 @@ def _prompt_cards(prompt):
 
 def advisor():
     """Interactive advisor: enter cards as you see them, get the move."""
-    print("Blackjack advisor — Hi-Lo counting + basic strategy")
+    print("Blackjack advisor - Hi-Lo counting + basic strategy")
     print("Enter cards as letters: 2-9, t (10), j, q, k, a.  'q' quits.\n")
     try:
         n_players = int(input("Number of players (including you): "))
@@ -70,7 +70,7 @@ def advisor():
                     running_count = update_running_count(
                         running_count, new_card)
                     print(f"Player {i + 1}: {format_hand(hand)} "
-                          f"({hand_value(hand)}) — doubled, done.")
+                          f"({hand_value(hand)}) - doubled, done.")
                     break
                 elif move == "Split":
                     print("Split the pair and play each hand separately; "
@@ -91,7 +91,7 @@ def advisor():
         print(f"\nRunning count: {running_count}, true count: {tc} "
               f"(assuming a {decks}-deck shoe)")
         if tc >= 2:
-            print("True count is high — the shoe favours the player. "
+            print("True count is high - the shoe favours the player. "
                   "Consider raising your bet.")
         if input("\nPress 'q' to quit, anything else to continue: "
                  ).strip().lower() == "q":

@@ -7,7 +7,7 @@ problems:
 
 1. It compared the dealer's upcard (a string like ``'2'``) against a list
    of integers, so the comparison was always False and the wrong branch was
-   taken — e.g. a hard 13 vs a dealer 2 was played as "Hit" instead of
+   taken - e.g. a hard 13 vs a dealer 2 was played as "Hit" instead of
    "Stand" (in the saved session this accidentally gave the right answer
    for a *soft* 13, which really is a hit).
 2. It had no soft-hand or pair handling at all, so an ace was always

@@ -51,7 +51,7 @@ def bet_units(true_count_value, base=1):
     Flat at 1 unit for neutral/negative counts, ramping up as the count
     rises: 2 units at +2, 4 units at +4, 8 units at +6 and above. This is
     the spread used by the simulator; it is a betting guideline, not a
-    guarantee — the house edge is only overturned on average, and the
+    guarantee - the house edge is only overturned on average, and the
     variance is large.
     """
     if true_count_value >= 6:
