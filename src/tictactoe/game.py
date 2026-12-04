@@ -5,8 +5,8 @@ What was fixed relative to the original notebook:
 - ``win_check()`` lived in a *markdown* cell, so it was never code and was
   never called. It is now :func:`win_check` / :meth:`Board.winner` and is
   checked after every move.
-- ``comp()`` picked ``random.randint(0, 9)`` — 9 has no branch, so the
-  computer could spin forever — and recorded the square it took as
+- ``comp()`` picked ``random.randint(0, 9)`` - 9 has no branch, so the
+  computer could spin forever - and recorded the square it took as
   ``position + 1``, so the "taken" list disagreed with the board by one.
   The computer now picks uniformly from the free squares.
 - The game loop defined local ``board``/``completed`` variables that
@@ -83,7 +83,7 @@ def computer_move(board, rng=None):
     """Pick a free square at random and return its index.
 
     The original ``comp()`` chose ``randint(0, 9)`` and re-rolled while the
-    number was taken — but 9 is not a square, and the taken-list was
+    number was taken - but 9 is not a square, and the taken-list was
     off by one, so it could loop forever and mark the wrong square.
     """
     rng = rng or random.Random()

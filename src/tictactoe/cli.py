@@ -17,7 +17,7 @@ def _read_move(board, player):
             board.place(position, player)
             return position
         except (ValueError, IndexError):
-            print("  Invalid move — pick a free square numbered 1-9.")
+            print("  Invalid move - pick a free square numbered 1-9.")
 
 
 def _announce(board):
@@ -65,13 +65,13 @@ def play_two_player():
 
 
 def demo():
-    print("Demo 1 — X wins down the diagonal (1, 5, 9):")
+    print("Demo 1 - X wins down the diagonal (1, 5, 9):")
     board, result = play_moves(
         [(0, "X"), (1, "O"), (4, "X"), (2, "O"), (8, "X")])
     print(board)
     print(f"Result: {result}\n")
 
-    print("Demo 2 — a draw (a full board with no line):")
+    print("Demo 2 - a draw (a full board with no line):")
     board, result = play_moves([
         (0, "X"), (1, "O"), (2, "X"),
         (4, "O"), (3, "X"), (5, "O"),
