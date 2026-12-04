@@ -28,13 +28,13 @@ def play(word=None, hint=None, seed=None):
         elif result == "correct":
             print(f"  Good guess! {letter!r} is in the word.")
         else:
-            print(f"  Nope — {letter!r} is not in the word.")
+            print(f"  Nope - {letter!r} is not in the word.")
     print()
     print(game.status())
     if game.won:
         print(f"\nYOU WIN! The word was {game.word!r}.")
     else:
-        print(f"\nOut of lives — the word was {game.word!r}.")
+        print(f"\nOut of lives - the word was {game.word!r}.")
 
 
 def main(argv=None):

@@ -3,12 +3,12 @@
 What was fixed relative to the original notebook:
 
 - The original split the secret phrase into a *list of words* and tested
-  each guess with ``if current in word`` — a guessed letter was compared
+  each guess with ``if current in word`` - a guessed letter was compared
   against whole words (``'s' in ['spy', 'kids']`` is False), so a correct
   letter could never fill a blank, and nothing was ever revealed. Guesses
   are now matched letter-by-letter against the word, and every occurrence
   of a correct letter is revealed at once.
-- There was no win/lose state at all — the loop just ran 7 times and
+- There was no win/lose state at all - the loop just ran 7 times and
   stopped. The game now ends on a win (all letters revealed) or a loss
   (lives run out), and shows the blanks, the wrong letters and the lives
   left after every guess.
@@ -71,7 +71,7 @@ class HangmanGame:
         """Guess one letter.
 
         Returns ``"correct"``, ``"wrong"`` or ``"repeat"`` (already
-        guessed — no life lost). Raises ValueError for non-letters.
+        guessed - no life lost). Raises ValueError for non-letters.
         """
         letter = letter.lower().strip()
         if len(letter) != 1 or not letter.isalpha():
@@ -101,7 +101,7 @@ def pick_word(rng=None):
 def demo():
     """Scripted demo: a winning game and a losing game, no input needed."""
     game = HangmanGame("python", "a programming language")
-    print(f"Demo 1 — winning game. Hint: {game.hint}")
+    print(f"Demo 1 - winning game. Hint: {game.hint}")
     print(game.status())
     for letter in ["p", "x", "y", "t", "h", "o", "n"]:
         result = game.guess(letter)
@@ -110,7 +110,7 @@ def demo():
           f"(word was {game.word!r})\n")
 
     game = HangmanGame("ocean", "a very large body of water")
-    print(f"Demo 2 — losing game. Hint: {game.hint}")
+    print(f"Demo 2 - losing game. Hint: {game.hint}")
     print(game.status())
     for letter in ["x", "z", "q", "j", "k", "w"]:
         result = game.guess(letter)
