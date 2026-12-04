@@ -11,7 +11,7 @@ What was fixed relative to the original notebook:
 - The end-of-game word list printed ``range(1, len(my_words))``, skipping
   the first word. The full list is now printed.
 - The "minutes and seconds" arithmetic was wrong (it rounded the total
-  minutes, multiplied back, and subtracted — e.g. a 200-second game was
+  minutes, multiplied back, and subtracted - e.g. a 200-second game was
   reported as "3 minute(s) and 20 seconds"). Time is now split with
   ``divmod``.
 - The saved run scored 4/9 with no winning run on record. The demo mode
@@ -83,7 +83,7 @@ def play_game(words, guesses, rng=None, name="Player"):
 
     `guesses` is a list of one guess per word (use ``"s"`` to stop early).
     Returns a record dict: name, guess count (correct), time taken
-    (seconds, 0 here — interactive play measures real time), and the
+    (seconds, 0 here - interactive play measures real time), and the
     per-word results. This is what the demo mode drives.
     """
     rng = rng or random.Random()
@@ -130,7 +130,7 @@ def format_leaderboard(records):
 
 
 def demo():
-    """Scripted demo: a perfect game — all 10 words guessed correctly."""
+    """Scripted demo: a perfect game - all 10 words guessed correctly."""
     rng = random.Random(42)
     guesses = [word for word, _pos, _meaning in MY_WORDS]
     record = play_game(MY_WORDS, guesses, rng=rng, name="Demo Player")
@@ -138,9 +138,9 @@ def demo():
         print(f"Jumbled Letters: {result['jumbled'].upper()}")
         print(f"Guess the word: {result['guess']}")
         print("CORRECT!\n" if result["correct"] else "WRONG!\n")
-    print(f"Score: {record['guess count']}/{len(MY_WORDS)} — "
+    print(f"Score: {record['guess count']}/{len(MY_WORDS)} - "
           f"a perfect game.")
-    print("(Scripted demo, so no real time elapsed — "
+    print("(Scripted demo, so no real time elapsed - "
           "interactive play times the game for real.)")
     record["time taken"] = "n/a (scripted demo)"
     print()
