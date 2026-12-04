@@ -4,7 +4,7 @@ The maze is built in two steps:
 
 1. A *perfect* maze (exactly one route between any two cells) is carved
    with randomized depth-first search on a 13x21 grid.
-2. Ten extra interior walls are knocked out to create loops — so the
+2. Ten extra interior walls are knocked out to create loops - so the
    maze has more than one route, and DFS (which dives down the first
    corridor it sees) finds a longer path than BFS (which finds the
    shortest). That is the whole point of the demo: on this maze, BFS
